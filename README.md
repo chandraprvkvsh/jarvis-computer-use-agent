@@ -241,6 +241,12 @@ Examples: "Jarvis, open Notes", "Jarvis, volume down", "Jarvis, next tab" (macOS
 
 `--offline` disables planner calls, not every possible network activity: opening a website still uses the browser, and speech weights may need their first download. `--dry-run` suppresses action execution but does not by itself prevent provider requests; combine it with `--offline` for a router-only preview. On macOS, audio cues are on unless you select quiet mode; on Linux they are off unless you configure a cue player (see below). Failures are spoken by default on macOS. `--quiet` suppresses sound; `--speak` adds spoken successful replies. `--keep-warm 0` disables periodic model cache warming.
 
+### Audio cues
+
+With `--listen`, every command gets a short sound. A failed command also says what went wrong and what to do next, and this is spoken by default (the same line at most once in 10 seconds). `--speak` also reads successful replies, and `--quiet` turns all sound off. Only fixed lines written by this program are spoken, never page or window titles, links or what the model said, and the microphone is muted while it speaks. On Linux the cues and speech need a player and a voice to be configured (see [Linux voice](#linux-voice)).
+
+In Terminal and iTerm2, `control c` and `escape` are always on after the wake word. Return and the digits 1 to 9 work there only if you allow them with `jarvis terminal-keys allow`.
+
 ### Custom commands and projects
 
 No personal project aliases or user commands ship with Jarvis. Add your own commands explicitly:

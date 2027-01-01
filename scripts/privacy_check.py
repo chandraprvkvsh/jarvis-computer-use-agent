@@ -50,7 +50,8 @@ def check_tree(root: Path) -> list[str]:
     metadata = root / "pyproject.toml"
     if metadata.exists():
         project = tomllib.loads(metadata.read_text()).get("project", {})
-        if project.get("name") != "jarvis-computer-use-agent" or project.get("scripts", {}).get("jarvis") != "jarvis.cli:main":
+        script = project.get("scripts", {}).get("jarvis")
+        if project.get("name") != "jarvis-computer-use-agent" or script != "jarvis.cli:main":
             problems.append("pyproject.toml: inconsistent public package identity")
     config = root / "src/jarvis/config.py"
     if config.exists():
